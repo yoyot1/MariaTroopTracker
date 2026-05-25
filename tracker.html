@@ -247,15 +247,15 @@
                         </div>
                         <button class="saxony-control setup-mode-hidden" onclick="removeSaxony()">Remove Saxony</button>
                     </h2>
-                    <div class="troop-total">Total Troops: <span class="troop-total-number" id="total_Saxony">0</span></div>
+                    <div class="troop-total">Total Troops: <span class="troop-total-number" id="total_saxony">0</span></div>
                 `;
 
                 const generalsContent = `
-                    <div id="generalsList_Saxony">
+                    <div id="generalsList_saxony">
                         ${nationGenerals['Saxony'].map(general => {
                             const currentCount = generalsData['Saxony']?.[general.name] || general.troops || 0;
                             const isEliminated = !isSetupMode && currentCount === 0;
-                            const isDisabled = isSetupMode && (nation === 'Bavaria' || nation === 'Saxony');
+                            const isDisabled = isSetupMode;
                             const isDecrementDisabled = isDisabled;
                             
                             return `
